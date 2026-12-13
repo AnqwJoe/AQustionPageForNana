@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nana 💕</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Quicksand & Pacifico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Load Canvas Confetti with safe fallback -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #ffd1dc 100%);
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-romantic {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Floating background hearts animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.65;
+            }
+            80% {
+                opacity: 0.65;
+            }
+            100% {
+                transform: translateY(-15vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -10vh;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        /* Gentle bounce animation for the cute bear SVG */
+        @keyframes gentleBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .animate-bear {
+            animation: gentleBounce 2.2s ease-in-out infinite;
+        }
+
+        /* Smooth transitions for Yes and No buttons */
+        #yesBtn {
+            pointer-events: auto;
+            touch-action: manipulation;
+            transition: font-size 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        padding 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.25s ease,
+                        background-color 0.2s ease;
+        }
+
+        #noBtn {
+            pointer-events: auto;
+            touch-action: manipulation;
+            transition: left 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+                        top 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+                        background-color 0.2s ease;
+        }
+
+        /* Modal entrance animation */
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.75) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-pop {
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex items-center justify-center p-4 relative">
+
+    <!-- Container for subtle floating background hearts -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Main Question Card -->
+    <main id="questionCard" class="relative z-10 bg-white/95 border-2 border-pink-200 rounded-3xl shadow-2xl p-6 sm:p-10 max-w-md w-full text-center">
+        
+        <!-- Cute Animated Bear Holding a Heart -->
+        <div class="flex justify-center mb-5 pointer-events-none">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 animate-bear drop-shadow-md">
+                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Left Ear -->
+                    <circle cx="52" cy="52" r="24" fill="#d49b72" />
+                    <circle cx="52" cy="52" r="13" fill="#f3c6b6" />
+                    <!-- Right Ear -->
+                    <circle cx="148" cy="52" r="24" fill="#d49b72" />
+                    <circle cx="148" cy="52" r="13" fill="#f3c6b6" />
+                    <!-- Head -->
+                    <ellipse cx="100" cy="95" rx="64" ry="56" fill="#e0a980" />
+                    <!-- Muzzle -->
+                    <ellipse cx="100" cy="108" rx="25" ry="19" fill="#fff5ee" />
+                    <!-- Eyes -->
+                    <circle cx="75" cy="86" r="6.5" fill="#3d281e" />
+                    <circle cx="73" cy="84" r="2" fill="#ffffff" />
+                    <circle cx="125" cy="86" r="6.5" fill="#3d281e" />
+                    <circle cx="123" cy="84" r="2" fill="#ffffff" />
+                    <!-- Rosy Cheeks -->
+                    <ellipse cx="62" cy="100" rx="10" ry="6" fill="#ff9eb5" opacity="0.7" />
+                    <ellipse cx="138" cy="100" rx="10" ry="6" fill="#ff9eb5" opacity="0.7" />
+                    <!-- Nose -->
+                    <ellipse cx="100" cy="101" rx="7" ry="5" fill="#4a3025" />
+                    <!-- Cute Smile -->
+                    <path d="M 91 111 Q 100 119 109 111" stroke="#4a3025" stroke-width="3" fill="none" stroke-linecap="round" />
+                    <!-- Big Pink Heart Held by Bear -->
+                    <path d="M100 182 C100 182 55 154 55 128 C55 113 67 104 80 104 C89 104 96 109 100 116 C104 109 111 104 120 104 C133 104 145 113 145 128 C145 154 100 182 100 182 Z" fill="#ff4d79" />
+                    <!-- Heart Highlight -->
+                    <path d="M68 122 C68 116 73 113 78 113" stroke="#ffb3c6" stroke-width="3.5" stroke-linecap="round" fill="none" />
+                    <!-- Left Paw -->
+                    <ellipse cx="64" cy="142" rx="15" ry="12" fill="#d49b72" transform="rotate(-20 64 142)" />
+                    <!-- Right Paw -->
+                    <ellipse cx="136" cy="142" rx="15" ry="12" fill="#d49b72" transform="rotate(20 136 142)" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Personalized Question -->
+        <p class="text-sm sm:text-base font-semibold uppercase tracking-widest text-pink-400 mb-1">
+            Hey Nana ✨
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-8 leading-snug">
+            Do you like me?
+        </h1>
+
+        <!-- Action Buttons Container -->
+        <div id="buttonContainer" class="flex flex-wrap items-center justify-center gap-4 min-h-[64px] relative z-20">
+            <button 
+                id="yesBtn" 
+                type="button"
+                style="font-size: 18px; padding: 12px 32px;"
+                class="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold rounded-full shadow-lg shadow-pink-300/60 active:scale-95 cursor-pointer relative z-20"
+            >
+                Yes 💖
+            </button>
+
+            <button 
+                id="noBtn" 
+                type="button"
+                class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-7 rounded-full border border-gray-300 shadow-md cursor-pointer text-lg whitespace-nowrap"
+            >
+                No
+            </button>
+        </div>
+
+        <!-- Subtle playful hint text after first 'No' click -->
+        <p id="pleadText" class="text-pink-500 font-medium text-sm mt-6 h-5 opacity-0 transition-opacity duration-300 pointer-events-none">
+            Nice try, Nana! 😉
+        </p>
+    </main>
+
+    <!-- Sweet Celebration Modal (Hidden initially) -->
+    <div id="celebrationModal" class="fixed inset-0 z-[10000] hidden items-center justify-center p-4 bg-pink-950/40 backdrop-blur-sm">
+        <div class="modal-pop bg-white border-4 border-pink-200 rounded-3xl shadow-2xl p-8 sm:p-10 max-w-md w-full text-center relative overflow-hidden">
+            
+            <!-- Decorative corner hearts -->
+            <div class="absolute top-3 left-4 text-2xl opacity-60 animate-pulse pointer-events-none">💕</div>
+            <div class="absolute top-3 right-4 text-2xl opacity-60 animate-pulse pointer-events-none">💖</div>
+
+            <!-- Happy Celebration Bear Illustration -->
+            <div class="flex justify-center mb-5 pointer-events-none">
+                <div class="w-36 h-36 animate-bear">
+                    <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="85" fill="#fff0f5" />
+                        <path d="M40 50 C40 50 28 42 28 34 C28 29 32 26 36 26 C38 26 39 28 40 30 C41 28 42 26 44 26 C48 26 52 29 52 34 C52 42 40 50 40 50 Z" fill="#ff4d79" />
+                        <path d="M162 45 C162 45 150 37 150 29 C150 24 154 21 158 21 C160 21 161 23 162 25 C163 23 164 21 166 21 C170 21 174 24 174 29 C174 37 162 45 162 45 Z" fill="#ff758f" />
+                        <circle cx="55" cy="62" r="22" fill="#d49b72" />
+                        <circle cx="55" cy="62" r="12" fill="#f3c6b6" />
+                        <circle cx="145" cy="62" r="22" fill="#d49b72" />
+                        <circle cx="145" cy="62" r="12" fill="#f3c6b6" />
+                        <ellipse cx="100" cy="102" rx="60" ry="52" fill="#e0a980" />
+                        <ellipse cx="100" cy="114" rx="24" ry="18" fill="#fff5ee" />
+                        <path d="M 67 92 Q 75 82 83 92" stroke="#3d281e" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                        <path d="M 117 92 Q 125 82 133 92" stroke="#3d281e" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                        <ellipse cx="62" cy="106" rx="11" ry="6.5" fill="#ff758f" opacity="0.8" />
+                        <ellipse cx="138" cy="106" rx="11" ry="6.5" fill="#ff758f" opacity="0.8" />
+                        <ellipse cx="100" cy="107" rx="7" ry="5" fill="#4a3025" />
+                        <path d="M 88 117 Q 100 132 112 117 Z" fill="#ff4d79" />
+                        <ellipse cx="42" cy="122" rx="14" ry="18" fill="#d49b72" transform="rotate(-30 42 122)" />
+                        <ellipse cx="158" cy="122" rx="14" ry="18" fill="#d49b72" transform="rotate(30 158 122)" />
+                        <path d="M100 185 C100 185 68 164 68 145 C68 134 77 128 86 128 C92 128 97 132 100 137 C103 132 108 128 114 128 C123 128 132 134 132 145 C132 164 100 185 100 185 Z" fill="#ff2a5f" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Exact Sweet Message Requested -->
+            <h2 class="font-romantic text-3xl sm:text-4xl text-rose-500 mb-4 leading-relaxed">
+                You just made me the happiest person alive
+            </h2>
+
+            <p class="text-gray-600 text-base sm:text-lg font-medium mb-6">
+                I love you so much, Nana! ❤️🥰
+            </p>
+
+            <!-- Replay Button -->
+            <button 
+                id="replayBtn"
+                type="button"
+                class="inline-flex items-center gap-2 bg-pink-100 hover:bg-pink-200 text-pink-600 font-semibold py-2.5 px-6 rounded-full transition-colors text-sm cursor-pointer"
+            >
+                <span>Replay Moment</span> <span>✨</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            function initApp() {
+                const yesBtn = document.getElementById('yesBtn');
+                const noBtn = document.getElementById('noBtn');
+                const buttonContainer = document.getElementById('buttonContainer');
+                const pleadText = document.getElementById('pleadText');
+                const celebrationModal = document.getElementById('celebrationModal');
+                const replayBtn = document.getElementById('replayBtn');
+                const heartsContainer = document.getElementById('hearts-container');
+
+                if (!yesBtn || !noBtn || !buttonContainer || !celebrationModal || !replayBtn) {
+                    return;
+                }
+
+                let noClickCount = 0;
+                let isFloating = false;
+
+                // Cute sequence of pleading messages
+                const noMessages = [
+                    "No",
+                    "Are you sure?",
+                    "Really sure?",
+                    "Think again!",
+                    "Pookie please...",
+                    "Don't do this to me :(",
+                    "I'm gonna cry...",
+                    "You're breaking my heart ;(",
+                    "Okay fine, just click Yes!"
+                ];
+
+                // Create subtle floating background hearts
+                function createBackgroundHearts() {
+                    if (!heartsContainer) return;
+                    heartsContainer.innerHTML = '';
+                    const heartEmojis = ['💖', '💕', '💗', '💓', '🌸'];
+
+                    for (let i = 0; i < 16; i++) {
+                        const heart = document.createElement('span');
+                        heart.className = 'floating-heart';
+                        heart.textContent = heartEmojis[i % heartEmojis.length];
+                        heart.style.left = `${Math.random() * 96}%`;
+                        heart.style.fontSize = `${Math.random() * 14 + 14}px`;
+                        heart.style.animationDuration = `${Math.random() * 8 + 8}s`;
+                        heart.style.animationDelay = `${Math.random() * 6}s`;
+                        heartsContainer.appendChild(heart);
+                    }
+                }
+
+                // Clamp coordinates strictly inside the visible viewport with 20px safe padding
+                function clampToViewport(x, y) {
+                    const padding = 20;
+                    const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+                    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+                    const btnWidth = noBtn.offsetWidth || 110;
+                    const btnHeight = noBtn.offsetHeight || 48;
+
+                    const minX = padding;
+                    const minY = padding;
+                    const maxX = Math.max(minX, viewportWidth - btnWidth - padding);
+                    const maxY = Math.max(minY, viewportHeight - btnHeight - padding);
+
+                    return {
+                        x: Math.min(Math.max(minX, x), maxX),
+                        y: Math.min(Math.max(minY, y), maxY),
+                        minX,
+                        minY,
+                        maxX,
+                        maxY,
+                        btnWidth,
+                        btnHeight
+                    };
+                }
+
+                // Check whether a candidate rectangle overlaps the Yes button
+                function overlapsYesButton(x, y, width, height) {
+                    const yesRect = yesBtn.getBoundingClientRect();
+                    const buffer = 16;
+                    return !(
+                        x + width + buffer < yesRect.left ||
+                        x - buffer > yesRect.right ||
+                        y + height + buffer < yesRect.top ||
+                        y - buffer > yesRect.bottom
+                    );
+                }
+
+                // Move the 'No' button to a safe random position inside the viewport
+                function handleNoAction(e) {
+                    if (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+
+                    noClickCount++;
+
+                    // Capture initial position before detaching
+                    const initialRect = noBtn.getBoundingClientRect();
+
+                    // Update button text through the pleading sequence
+                    const messageIndex = Math.min(noClickCount, noMessages.length - 1);
+                    noBtn.textContent = noMessages[messageIndex];
+
+                    // Show playful hint below buttons
+                    if (pleadText) {
+                        pleadText.style.opacity = '1';
+                    }
+
+                    // Smoothly increase Yes button font-size and padding (clamped for usability)
+                    const newFontSize = Math.min(18 + noClickCount * 3.5, 44);
+                    const newPadY = Math.min(12 + noClickCount * 2.5, 28);
+                    const newPadX = Math.min(32 + noClickCount * 5, 76);
+                    yesBtn.style.fontSize = `${newFontSize}px`;
+                    yesBtn.style.padding = `${newPadY}px ${newPadX}px`;
+
+                    // Attach directly to document.body with fixed positioning and high z-index
+                    if (!isFloating) {
+                        isFloating = true;
+                        document.body.appendChild(noBtn);
+                        noBtn.style.position = 'fixed';
+                        noBtn.style.zIndex = '9999';
+                        noBtn.style.margin = '0';
+                        noBtn.style.left = `${initialRect.left}px`;
+                        noBtn.style.top = `${initialRect.top}px`;
+                    }
+
+                    // Measure safe viewport bounds after text change
+                    const bounds = clampToViewport(initialRect.left, initialRect.top);
+                    const currentX = parseFloat(noBtn.style.left) || initialRect.left;
+                    const currentY = parseFloat(noBtn.style.top) || initialRect.top;
+
+                    let targetX = bounds.minX;
+                    let targetY = bounds.minY;
+
+                    for (let attempt = 0; attempt < 25; attempt++) {
+                        const candidateX = Math.floor(Math.random() * (bounds.maxX - bounds.minX + 1)) + bounds.minX;
+                        const candidateY = Math.floor(Math.random() * (bounds.maxY - bounds.minY + 1)) + bounds.minY;
+                        const clamped = clampToViewport(candidateX, candidateY);
+
+                        targetX = clamped.x;
+                        targetY = clamped.y;
+
+                        const dist = Math.hypot(targetX - currentX, targetY - currentY);
+                        const hitsYes = overlapsYesButton(targetX, targetY, bounds.btnWidth, bounds.btnHeight);
+
+                        if (dist > 70 && !hitsYes) {
+                            break;
+                        }
+                    }
+
+                    // Apply new position smoothly
+                    requestAnimationFrame(() => {
+                        noBtn.style.left = `${targetX}px`;
+                        noBtn.style.top = `${targetY}px`;
+                    });
+                }
+
+                // Launch celebratory confetti and floating hearts
+                function launchCelebration() {
+                    if (typeof confetti === 'function') {
+                        try {
+                            confetti({
+                                particleCount: 90,
+                                spread: 75,
+                                origin: { y: 0.6 },
+                                colors: ['#ff4d79', '#ff85a1', '#ffb3c6', '#ffd1dc', '#ff2a5f']
+                            });
+                            setTimeout(() => {
+                                confetti({
+                                    particleCount: 60,
+                                    angle: 60,
+                                    spread: 65,
+                                    origin: { x: 0, y: 0.65 },
+                                    colors: ['#ff4d79', '#ff85a1', '#ffb3c6']
+                                });
+                                confetti({
+                                    particleCount: 60,
+                                    angle: 120,
+                                    spread: 65,
+                                    origin: { x: 1, y: 0.65 },
+                                    colors: ['#ff4d79', '#ff85a1', '#ffb3c6']
+                                });
+                            }, 280);
+                        } catch (err) {
+                            // Ignore confetti errors if blocked by network
+                        }
+                    }
+                }
+
+                // Handle 'Yes' button click
+                function handleYesAction(e) {
+                    if (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+
+                    // Hide the floating 'No' button
+                    noBtn.style.display = 'none';
+
+                    // Show celebration modal
+                    celebrationModal.classList.remove('hidden');
+                    celebrationModal.classList.add('flex');
+
+                    launchCelebration();
+                }
+
+                // Reset everything on Replay
+                function handleReplay(e) {
+                    if (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+
+                    celebrationModal.classList.add('hidden');
+                    celebrationModal.classList.remove('flex');
+
+                    noClickCount = 0;
+                    isFloating = false;
+
+                    // Restore Yes button size
+                    yesBtn.style.fontSize = '18px';
+                    yesBtn.style.padding = '12px 32px';
+
+                    // Restore No button back into the card container
+                    noBtn.style.display = '';
+                    noBtn.style.position = '';
+                    noBtn.style.zIndex = '';
+                    noBtn.style.left = '';
+                    noBtn.style.top = '';
+                    noBtn.style.margin = '';
+                    noBtn.textContent = 'No';
+                    buttonContainer.appendChild(noBtn);
+
+                    if (pleadText) {
+                        pleadText.style.opacity = '0';
+                    }
+                }
+
+                // Attach clean click listeners
+                noBtn.addEventListener('click', handleNoAction);
+                yesBtn.addEventListener('click', handleYesAction);
+                replayBtn.addEventListener('click', handleReplay);
+
+                // Re-clamp 'No' button inside viewport on window resize
+                window.addEventListener('resize', () => {
+                    if (isFloating && noBtn.style.display !== 'none') {
+                        const currentX = parseFloat(noBtn.style.left) || 20;
+                        const currentY = parseFloat(noBtn.style.top) || 20;
+                        const clamped = clampToViewport(currentX, currentY);
+                        noBtn.style.left = `${clamped.x}px`;
+                        noBtn.style.top = `${clamped.y}px`;
+                    }
+                });
+
+                createBackgroundHearts();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
